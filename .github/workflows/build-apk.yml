@@ -26,6 +26,9 @@ jobs:
       - name: Add Android platform
         run: npx cap add android
 
+      - name: Fullscreen immersive activity
+        run: cp native/MainActivity.java android/app/src/main/java/com/echostation/game/MainActivity.java
+
       - name: Generate icons
         run: npx capacitor-assets generate --android
 
