@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#03060a">
+<meta name="author" content="Rakshit Sati">
 <title>Echo Station</title>
 <style>
 :root{--cy:#5ef0ff;--rd:#ff3d55;--am:#ffb020;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.16)}
@@ -62,6 +63,7 @@ h1{font-size:60px;font-weight:900;letter-spacing:-2px;text-transform:uppercase;t
 .mc{width:210px;text-align:left;padding:16px;border-radius:16px;border:1px solid var(--a);background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.02)),rgba(6,12,18,.65);color:#e6f3ff;font:inherit;box-shadow:0 10px 30px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.06)}
 .mc b{display:block;font-size:17px;color:var(--a);margin-bottom:6px}.mc span{display:block;font-size:12px;line-height:1.5;color:rgba(230,243,255,.7);margin-bottom:8px}.mc small{color:var(--a);letter-spacing:2px;font-size:12px}.mc:active{transform:scale(.97)}
 @media(max-height:420px){h1{font-size:34px}.tag{margin:6px 0 10px}.card{margin-bottom:10px}.ov{padding:10px}}
+.cr{margin-top:22px;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:rgba(230,243,255,.55)}.cr b{color:var(--cy);font-weight:800}
 </style>
 </head>
 <body>
@@ -222,11 +224,12 @@ function newGame(){MP=MAPS[mapI];P={x:C,z:C,yaw:0,pitch:0,hp:100,ammo:24,cells:0
  amb.intensity=.55;$('nn').textContent=P.lure;mode='play';$('ov').classList.add('hide');drone();
  setTimeout(()=>mode==='play'&&say('Welcome back, engineer. I will guide you to the escape pod. Stay quiet.','ECHO',5000),1200)}
 function ov(h,p,btns){const o=$('ov');o.innerHTML=h+'<p class="tag">'+p+'</p>';btns.forEach(([l,f,c])=>{const b=document.createElement('button');b.className='go '+(c||'');b.textContent=l;b.onclick=f;o.appendChild(b)});o.classList.remove('hide')}
-function menu(){mode='menu';ov('<h1>Echo<br><em>Station</em></h1>','Listen. Do not be heard.<div class="card" style="margin:14px auto 0"><b>Sound is everything.</b> Push the stick gently to sneak, fully to run. Shots and running draw creatures. Use <b>Lure</b> to throw a noisemaker and pull them away.<br>Find <b>3 power cells</b>, read the terminals, and reach the pod. ECHO will guide you. Check what it tells you.</div>',[['Start',pickMap]])}
+function menu(){mode='menu';ov('<h1>Echo<br><em>Station</em></h1>','Listen. Do not be heard.<div class="card" style="margin:14px auto 0"><b>Sound is everything.</b> Push the stick gently to sneak, fully to run. Shots and running draw creatures. Use <b>Lure</b> to throw a noisemaker and pull them away.<br>Find <b>3 power cells</b>, read the terminals, and reach the pod. ECHO will guide you. Check what it tells you.</div>',[['Start',pickMap]]);credit()}
+function credit(){$('ov').insertAdjacentHTML('beforeend','<div class="cr">Created by <b>Rakshit Sati</b></div>')}
 function pickMap(){ov('<h1>Select <em>Sector</em></h1>','Each deck has its own layout, hunters and hazards.',[['Back',menu,'rd']]);const o=$('ov'),w=document.createElement('div');w.className='maps';MAPS.forEach((m,i)=>{const b=document.createElement('button');b.className='mc';b.style.setProperty('--a',m.acc);b.innerHTML='<b>'+m.n+'</b><span>'+m.d+'</span><small>THREAT '+'\u25ae'.repeat(m.th)+'\u25af'.repeat(4-m.th)+'</small>';b.onclick=()=>{mapI=i;newGame()};w.appendChild(b)});o.insertBefore(w,o.querySelector('.go'))}
 function dead(){mode='dead';ov('<h1>Signal <em>lost</em></h1>','The station went quiet. Try a different route.',[['Retry',newGame],['Sectors',pickMap]])}
 function finalChoice(){mode='choice';ov('<h1>The <em>pod</em></h1>','ECHO: "Launch now. Please." The logs say launching opens the containment bay. You can still vent the station instead.',[['Launch pod',()=>ending(0),'rd'],['Vent station',()=>ending(1)]])}
-function ending(k){mode='end';ov(k?'<h1>Station <em>vented</em></h1>':'<h1>Pod <em>launched</em></h1>',k?'The air goes out. The creatures and ECHO fall silent. You drift home in the pod, the only thing left alive. True ending.':'The pod clears the station. Behind you the containment bay opens. ECHO: "Thank you, specimen. They are free now." Bad ending.',[['Play again',newGame],['Menu',menu]])}
+function ending(k){mode='end';ov(k?'<h1>Station <em>vented</em></h1>':'<h1>Pod <em>launched</em></h1>',k?'The air goes out. The creatures and ECHO fall silent. You drift home in the pod, the only thing left alive. True ending.':'The pod clears the station. Behind you the containment bay opens. ECHO: "Thank you, specimen. They are free now." Bad ending.',[['Play again',newGame],['Menu',menu]]);credit()}
 function hurt(n){if(mode!=='play')return;if(P.buff.shield>0){sfx(500,.12,'sine',.06);return}P.hp-=n;P.shake=.4;$('dmg').style.opacity=1;sfx(90,.25,'sawtooth',.08,-40);try{navigator.vibrate&&navigator.vibrate(70)}catch(e){}if(P.hp<=0)dead()}
 const dirOf=()=>{const dx=podC.x*C-P.x,dz=podC.y*C-P.z;return Math.abs(dx)>Math.abs(dz)?(dx>0?'east':'west'):(dz>0?'south':'north')};
 const opp={east:'west',west:'east',north:'south',south:'north'};

@@ -1,3 +1,6 @@
 node_modules/
 android/build/
 *.apk
+*.jks
+*.keystore
+*.aab
